@@ -1,0 +1,270 @@
+---
+title: "UX for AI: When to Ship"
+layout: ../../parts/layout.astro
+length: 10
+config: 
+  navigationMode: linear
+  transition: none
+footer: ['@amyskapers.dev', '@amys_kapers']
+theme: navy
+---
+import Slide from '@slides/slide'
+import Notes from '@parts/notes'
+import Overlays from '@img/a11y/overlayfactsheet.png'
+import Resources from '@img/a11y/resources.png'
+
+<Slide data-style="title">
+	# {frontmatter.title}
+	<small>Is done (by AI) <strong>really</strong> better than perfect?</small>
+	<Notes slot="notes">
+		- Test Clicker
+	</Notes>
+</Slide>
+
+<Slide data-style="title">
+	# {frontmatter.title}
+	<small>Is done (by AI) <strong>really</strong> better than perfect?</small>
+	<Notes slot="notes">
+		- Clicker has been tested
+		- I'm Amy...
+		- Talking about whether it's really better to build something fast with AI, or take the time to get it done properly
+		- For once I'm not going to tell not to use AI, but what you need to be aware of and who's being affected
+	</Notes>
+</Slide>
+
+<Slide>
+	Done is *better* than perfect
+	<Notes slot="notes">
+		- Everyone loves to quote this line, I've definitely said it myself a few times
+		- The idea is to get something finished, build an MVP and improve on it from there
+		- If you spend all your time waiting to get it perfect first, you'll never ship your product
+		- And thanks to AI, it's now much faster for anyone, to get something done and out in front of users
+		- Show of hands: built something 80% with AI? Shipped it to users?
+	</Notes>
+</Slide>
+
+<Slide data-style="section">
+	Done for who?
+
+	<Notes slot="notes">
+		- But who are these sites actually *done* for?
+		- Who can actually use them?
+	</Notes>
+</Slide>
+
+<Slide>
+	90 websites <span class="fragment">→ 0 usable</span>
+	<Notes slot="notes">
+		- Recently a study was conducted where they had coding agents build 90 websites using the current models
+		- Functionally the sites worked pretty well, but not a single one passed a11y tests
+		- About 80 elements with violations per site, and colour contrast failed on every single one
+		- And it's not just the edge cases, a lot of these were the most basic level, where some people could not use it as all
+			- 64% had controls like buttons with no name or label (so users were just told it was a button, but not what it did)
+			- 24% had sections that were completely inaccessible using a keyboard
+		- And it's not just people with impairments: low contrast is everyone in the sun, keyboard failures hit power users, tiny buttons are everyone on a phone
+	</Notes>
+</Slide>
+
+<Slide type="quote">
+	Accessibility does not reliably emerge from vibe coding.
+	<Notes slot="notes">
+		- Unless you're explicitly talking about AI, it generally doesn't just happen
+		- That's not just AI either, if we don't talk about accessibility in our teams it doesn't tend to happen there
+		- But the AI wave means that more code is being shipped faster, and for the first time in 7 years accessibility is going backwards
+		- WebAIM scans the top 1 million homepages every year
+			- 2025: 94.8% failed, 50.9 million errors, 51 per page
+			- 2026: 95.9% failed, 56.1 million errors, 56.1 per page
+		- That's 10% more errors in a year, after 6 years of small improvements
+	</Notes>
+</Slide>
+
+<Slide>
+	<span class="fragment">1.2 billion people</span>
+	<Notes slot="notes">
+		- But why am I talking about accessibility, this session is supposed to be about UX right?
+		- Because they're the same thing, just an extension
+		- 1.2 billion people in the world have a permanent impairment that affects their ability to use the products we build
+		- That's just the permanent ones, not counting people who have temporary or situational impairments and rely on a11y features as well
+		- For those 1.2 billion people, if whoever is building your product hasn't thought about accessibility, it's not done for them, and often they can barely even start with it
+	</Notes>
+</Slide>
+<Slide>
+	<span class="fragment">$13 trillion</span>
+	<Notes slot="notes">
+		- And other than being a nice person, why should you care about these 1.2 billion people?
+		- Well the carrot is...
+		- Because they're responsible for an estimated $13 trillion a year in disposable income
+	</Notes>
+</Slide>
+
+<Slide align="left">
+	- 🇦🇺 Disability Discrimination Act
+	- 🇪🇺 European Accessibility Act (EAA)
+	- 🇺🇸 Americans with Disabilities Act (ADA)
+	- 🇬🇧 Equality Act
+	<Notes slot="notes">
+		- And the stick: the laws are catching up
+		- Australia, Disability Discrimination Act (1992) and new guidelines introduced in April last year
+			- Covers websites and apps from any business providing goods or services, not just government
+			- No set fines; people complain to the Human Rights Commission, and if it isn't resolved it can go to the Federal Court
+		- Europe, European Accessibility Act, enforced since June 2025
+			- Covers pretty much all technology - web, software, hardware, ATMs and more
+			- Applies to anyone selling to EU customers, not just EU companies
+			- Fines are set by each country: €1 million in Spain, and in Ireland up to €60,000 and/or 18 months in prison
+		- US, Americans with Disabilities Act
+			- No fines, but lawsuits: over 5,100 digital accessibility lawsuits in 2025, more than a quarter against companies that had already been sued
+		- UK, Equality Act 2010: covers any service provider, websites included
+		- I'm not a lawyer, if any of this applies to you, talk to one
+		- That's a big risk, And like tech debt, accessibility debt compounds, and AI lets you write it faster
+	</Notes>
+</Slide>
+
+<Slide data-style="section">
+	AI doesn't just hurt, it can help
+
+	<Notes slot="notes">
+		- Good news: AI can be a big part of fixing this too
+		- I've been using it on a few different projects, and there's some areas where it's a huge help
+	</Notes>
+</Slide>
+
+<Slide>
+	Give clear directions
+	<Notes slot="notes">
+		- A bit like talking to a toddler, you have to be explicit in what you want done, what you don't want it to do
+		- And keep in mind it will find a loophole (they always do)
+		- In your project instructions, give clear instructions about the standards you want to meet
+		- And being clear on what it can check and what it can't
+		- "You're absolutely right, I can't actually check whether a screen reader works here..."
+	</Notes>
+</Slide>
+
+<Slide>
+	Build a safety net
+	<Notes slot="notes">
+		- Once that's done, you can let it help out with the work, and build the safety net
+		- Setting up automated linting, and accessibility checks is a huge help
+		- This also helps avoid bugs being introduced back in, after you've made it to perfect
+		- I've been able to integrate a full suite of automated accessibility tests in a number of projects now, something that would have taken me far too long previously
+		- And it saves my time for doing the things I need to do, like user testing and making sure the screen reader works as expected
+	</Notes>
+</Slide>
+
+<Slide>
+	Don't let it mark its own homework
+	<Notes slot="notes">
+		- We talked about finding loopholes, so keep an eye on any "technicalites"
+		- The fastest way to fix a failed test is often to just change the test, then "technically" it meets the requirements
+		- So make sure you're clear, once the safety checks are in place, they're only changed by you or under explicit instructions
+		- You can even automate a flag in a PR when tests are changed, just in case you're not actually looking at the code you're merging...
+	</Notes>
+</Slide>
+
+<Slide data-style="section">
+	AI can help guide
+
+	<Notes slot="notes">
+		- Automated tests are great at "is there a label", they're terrible at "is the label right"
+	</Notes>
+</Slide>
+
+<Slide>
+	AI as reviewer
+	<Notes slot="notes">
+		- AI can help as an a11y reviewer, reading changes and reporting on the findings, without necessarily changing the code
+		- It can catch things like misleading or confusing labels, lost focus after a dialog closes or important announcements that aren't read by screen readers
+		- When you're trying to get your head around the accessibility guidelines as well it's helpful to explain why this is important and what the guideline means in practice
+		- This is a low risk step as well, as it's not actually changing the code for you, just telling you where you probably should
+	</Notes>
+</Slide>
+
+<Slide>
+	Bringing the human touch
+	<Notes slot="notes">
+		- The best part about the AI reviewing as well is knowing what it can't check, and bringing the human touch back in
+		- If a PR touches something that needs a manual human user test, it flags a comment with a checklist of every part that needs testing, and won't let the code merge until you've ticked every box
+	</Notes>
+</Slide>
+
+<Slide data-style="section">
+	Why doesn't this happen already?
+
+	<Notes slot="notes">
+		- So why does all this get missed?
+		- Why do we need to tell AI that it should be making things accessible?
+	</Notes>
+</Slide>
+
+<Slide>
+	It <em>looks</em> done
+	<Notes slot="notes">
+		- Because it's not just AI, almost 95% of the web already failed accessibility standards, and that's where AI learnt to write code
+	</Notes>
+</Slide>
+
+<Slide>
+	Users are inherintly human
+	<Notes slot="notes">
+		- But also because our users are human, and interact with our products in (sometimes very special) human ways
+	</Notes>
+</Slide>
+
+<Slide>
+	Screen reader friendly <span class="fragment">on paper</span>
+	<Notes slot="notes">
+		- AI can tell you something technically should work with a screen reader
+		- But only your users can tell you whether it works for them
+		- So make sure you're at least trying it out yourself, close your eyes and see how long you can go using just a screen reader and your keyboard
+	</Notes>
+</Slide>
+
+<Slide>
+	Humans test, robots do the paperwork
+	<Notes slot="notes">
+		- Although I'm still doing the screen reader test manually, I have been able to automate a lot of the extra work around it
+		- I now have a setup that records my screen when testing, and grabs a transcript from the sreen reader as well as all the key presses
+		- As I'm navigating around and running the tests, I make notes to myself by speaking out loud, which also logs as a separate transcript, time stamped to link to the recording and the screen reader transcript
+		- At the end I have a full list of any bugs I found, including context around the issue like what I did and what was said
+		- Even though the testing part still takes me the same amount of time, I'm saving time (and energy) on the admin at the end
+	</Notes>
+</Slide>
+
+<Slide type="figure" image={Overlays} caption="overlayfactsheet.com">
+	<Notes slot="notes">
+		- One warning, especially for the founders and investors
+		- You'll get pitched widgets that promise "AI makes your site accessible with one line of code"
+		- They don't. Often they make it worse, override settings people already rely on, and add privacy and security risk
+	</Notes>
+</Slide>
+
+<Slide data-style="section">
+	So, when do you ship?
+
+	<Notes slot="notes">
+		- 
+	</Notes>
+</Slide>
+
+<Slide>
+	- Explicitly Accessible
+	- Automated checks
+	- Easier human testing
+	<Notes slot="notes">
+		- 
+	</Notes>
+</Slide>
+
+<Slide>
+	Done **isn't done** if people can't use it
+	<Notes slot="notes">
+		- So is done really better than perfect? Yes, but only if it's actually done
+		- Let AI get you there fast, let it guide you, and know when it's time for a human touch
+	</Notes>
+</Slide>
+
+<Slide>
+	Thank You 👏
+	<Notes slot="notes">
+		- Over to questions and discussion
+	</Notes>
+</Slide>
