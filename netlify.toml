@@ -1,0 +1,3 @@
+# Overrides the NODE_VERSION set in the Netlify UI (18), which is too old for Astro 5 and stylelint 17
+[build.environment]
+  NODE_VERSION = "22"
